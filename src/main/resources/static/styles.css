@@ -1,7 +1,15 @@
 .parent-div,
-form,
-table {
+.table-wrapper,
+form {
     width: 60%;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
 }
 
 table, th, td {
@@ -128,6 +136,8 @@ th {
 
 .parent-div {
     display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
     justify-content: space-between;
     align-items: center;
 }
@@ -144,15 +154,27 @@ th {
     vertical-align: middle;
 }
 
+.parent-div form {
+    flex: 1 1 400px;
+    min-width: 0;
+}
+
 .add-input {
-    width: 400px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
     height: 30px;
     vertical-align: middle;
 }
 
 .pagination {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
+}
+
+.parent-div .pagination {
+    margin-left: auto;
 }
 
 .pagination a {
@@ -194,4 +216,31 @@ th {
 .lang-block {
     text-align: right;
     align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+    .parent-div,
+    .table-wrapper,
+    form {
+        width: 100%;
+    }
+
+    th, td,
+    .col-id,
+    .col-desc,
+    .col-actions,
+    .col-delete {
+        padding: 3px;
+    }
+
+    td button {
+        width: auto;
+        padding: 5px 7px;
+    }
+}
+
+@media (max-width: 600px) {
+    .col-status {
+        min-width: 95px;
+    }
 }

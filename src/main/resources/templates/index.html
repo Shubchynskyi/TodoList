@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="#{index.title}">Task List</title>
     <link rel="stylesheet" th:href="@{/styles.css}"/>
 </head>
@@ -64,6 +65,7 @@
     </div>
 </div>
 
+<div class="table-wrapper">
 <table>
     <tr>
         <th class="col-id">#</th>
@@ -113,6 +115,7 @@
         </td>
     </tr>
 </table>
+</div>
 
 <!-- paging -->
 <div th:if="${tasksPage.totalPages > 1}" class="pagination">
