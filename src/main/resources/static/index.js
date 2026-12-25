@@ -3,6 +3,7 @@ function editTask(id) {
     let saveButton = document.getElementById('save-' + id);
     let descriptionSpan = document.getElementById('description-' + id);
     let inputDescription = document.getElementById('input-description-' + id);
+    let lengthHint = document.getElementById('hint-' + id);
     let statusSpan = document.getElementById('status-' + id);
     let selectStatus = document.getElementById('select-status-' + id);
     let deleteButton = document.getElementById('delete-' + id);
@@ -12,6 +13,7 @@ function editTask(id) {
     saveButton.classList.remove('hidden');
     descriptionSpan.classList.add('hidden');
     inputDescription.classList.remove('hidden');
+    lengthHint.classList.remove('hidden');
     statusSpan.classList.add('hidden');
     selectStatus.classList.remove('hidden');
 }

@@ -49,7 +49,8 @@
         <input type="hidden" th:value="${currentLimit}" name="limit"/>
         <input type="submit" th:value="#{index.add.new.task.button}" class="add-task-button"/>
         <label>
-            <input type="text" th:field="*{description}" required maxlength="100" class="add-input"/>
+            <input type="text" th:field="*{description}" required maxlength="100" class="add-input"
+                   th:placeholder="#{index.description.max.length}"/>
         </label>
     </form>
 
@@ -80,7 +81,8 @@
 
             <label>
                 <input th:id="'input-description-' + ${task.id}" type="text" th:value="${task.description}"
-                       name="description" class="hidden" th:form="'edit-form-' + ${task.id}">
+                       name="description" maxlength="100" class="hidden" th:form="'edit-form-' + ${task.id}">
+                <small th:id="'hint-' + ${task.id}" class="hidden" th:text="#{index.description.max.length}"></small>
             </label>
         </td>
         <td class="col-status">
